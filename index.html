@@ -14,7 +14,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
-/* Layout: phone-first single column (tabs, quick quote, payment, details, qualify, compare, rates); two columns on desktop with the payment card beside the inputs. */
+/* Layout: phone-first single column (tabs, quick quote, payment, details); two columns on desktop with the payment card beside the inputs. */
 :root{
   --bg:#EFF2F1; --surface:#FFFFFF; --ink:#12202A; --muted:#5A6B75; --line:#DAE1E3;
   --accent:#0B6E5F; --accent-ink:#FFFFFF; --accent-soft:#DCEEE9;
@@ -41,27 +41,27 @@ img{max-width:100%}
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
-  padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  padding-block:20px 36px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-family:var(--display);font-size:22px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
-.ratechip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+h1{font-family:var(--display);font-size:22px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px;margin:3px 0 0}
+.ratechip{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px}
 .ratechip b{font-variant-numeric:tabular-nums}
-.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"tabs" "quick" "hero" "details" "qualify" "compare" "rates"}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"tabs" "quick" "hero" "details"}
 @media(min-width:880px){
   .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"tabs tabs" "quick hero" "details hero" "qualify compare" "rates compare";align-items:start}
+    grid-template-areas:"tabs tabs" "quick hero" "details hero";align-items:start}
 }
 /* Very narrow embeds (e.g. a CRM sidebar panel): tighten type and spacing so nothing clips or overlaps. */
 @media(max-width:360px){
-  body{font-size:13px;padding-block:10px 40px}
-  .wrap{gap:10px}
+  body{font-size:13px;padding-block:16px 28px}
+  .wrap{gap:12px}
   h1{font-size:18px}
   .sub{font-size:12px}
   .ratechip{font-size:11px;padding:5px 9px}
-  .card{padding:12px}
+  .card{padding:14px}
   .tab{font-size:11px;padding:7px 2px}
   .f input,.f select{font-size:14px;padding:8px 9px}
   .big input{font-size:18px;padding:10px}
@@ -72,16 +72,15 @@ h1{font-family:var(--display);font-size:22px;line-height:1.1;margin:0;font-weigh
   .chip span{font-size:10px}
   .chip b{font-size:12px}
   .row2,.row3{gap:7px}
-  .cmp{grid-template-columns:1fr}
 }
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
 h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;letter-spacing:.01em}
 .tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
 .tab{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:13px;padding:9px 2px;border-radius:10px;cursor:pointer;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:center}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#quick{grid-area:quick}#hero{grid-area:hero}#details{grid-area:details}#qualify{grid-area:qualify}#compare{grid-area:compare}#rates{grid-area:rates}
+#quick{grid-area:quick}#hero{grid-area:hero}#details{grid-area:details}
 .f{display:flex;flex-direction:column;gap:5px;min-width:0}
 .f label{font-size:12px;color:var(--muted);font-weight:500}
 .f input,.f select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-variant-numeric:tabular-nums;min-width:0}
@@ -115,18 +114,6 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
 .say p{margin:0 0 10px;font-size:14px}
 .btn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
-.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
-.dti{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.dti .line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
-.dti .line b{font-variant-numeric:tabular-nums}
-.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cc{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
-.cc.on{border-color:var(--accent);background:var(--accent-soft)}
-.cc .t{font-size:12px;color:var(--muted);font-weight:600}
-.cc .p{font-family:var(--display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
-.cc .s{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ratebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .foot{font-size:12px;color:var(--muted);margin-top:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:no-preference){.tab{transition:background .15s,color .15s}}
@@ -140,7 +127,7 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
       <h1>Good Home Loan Desk</h1>
       <p class="sub">Quick payment quotes for phone calls</p>
     </div>
-    <button class="ratechip" id="chip" type="button" aria-label="Jump to rates">30-yr conv <b id="chipRate">7.25%</b> · <span id="chipDate">Nov 6</span></button>
+    <div class="ratechip" id="chip" aria-label="Current base rate">30-yr conv <b id="chipRate">7.25%</b> · <span id="chipDate">Nov 6</span></div>
   </header>
 
   <div class="grid">
@@ -197,35 +184,8 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
         <div class="f" id="vaWrap" hidden><label for="vaUse">VA funding fee</label>
           <select id="vaUse"><option value="first">First use</option><option value="sub">Used VA loan before</option><option value="exempt">Exempt (disability rating)</option></select></div>
         <div class="f" id="pmiWrap"><label for="pmi">PMI % per year (blank = auto estimate)</label><input id="pmi" type="number" inputmode="decimal" step="0.05" placeholder="auto"></div>
+        <p class="foot">Estimates only. Not a Loan Estimate or an offer to lend. Actual rate, PMI and fees depend on credit, lock date, occupancy and lender. LA County loan limit used: $1,249,125 (2026).</p>
       </div>
-    </section>
-
-    <section class="card" id="qualify">
-      <h2>Can they qualify?</h2>
-      <div class="row2">
-        <div class="f"><label for="income">Gross income $/yr</label><input id="income" type="number" inputmode="decimal" step="1000" placeholder="e.g. 120000"></div>
-        <div class="f"><label for="debts">Monthly debts $</label><input id="debts" type="number" inputmode="decimal" step="50" placeholder="car, cards, loans"></div>
-      </div>
-      <div class="dti" id="dti"><span class="hint">Enter income to see debt-to-income and the income needed for this payment.</span></div>
-    </section>
-
-    <section class="card" id="compare">
-      <h2>Same home, four ways</h2>
-      <div class="cmp" id="cmp"></div>
-      <p class="foot">Uses today's rates below and the price, tax, insurance and HOA above. VA assumes first use.</p>
-    </section>
-
-    <section class="card" id="rates">
-      <h2>Today's rates (30-year)</h2>
-      <div class="ratebox">
-        <div class="f"><label for="r-conv">Conventional %</label><input id="r-conv" type="number" inputmode="decimal" step="0.125"></div>
-        <div class="f"><label for="r-fha">FHA %</label><input id="r-fha" type="number" inputmode="decimal" step="0.125"></div>
-        <div class="f"><label for="r-va">VA %</label><input id="r-va" type="number" inputmode="decimal" step="0.125"></div>
-        <div class="f"><label for="r-jumbo">Jumbo %</label><input id="r-jumbo" type="number" inputmode="decimal" step="0.125"></div>
-      </div>
-      <div class="f" style="margin-top:10px"><label for="asof">Rates as of</label><input id="asof" type="text" value="Nov 6, 2026"></div>
-      <p class="foot">Starting point: Freddie Mac's weekly 30-year average was reported near 7.2% in late October 2026. FHA, VA and Jumbo are set from typical spreads, not a rate sheet. Replace all four with your lender's numbers each morning. 20 and 15 year terms use 0.40 and 0.65 points below the 30-year rate.</p>
-      <p class="foot">Estimates only. Not a Loan Estimate or an offer to lend. Actual rate, PMI and fees depend on credit, lock date, occupancy and lender. LA County loan limit used: $1,249,125 (2026).</p>
     </section>
   </div>
 </div>
@@ -238,14 +198,14 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
   var DEF={conv:7.25,fha:6.75,va:6.75,jumbo:7.5};
   var ADJ={30:0,20:-0.4,15:-0.65};
   var DOWN={conv:5,fha:3.5,va:0,jumbo:20};
+  var ASOF='Nov 6';
   var prog='conv';
   var rates={conv:DEF.conv,fha:DEF.fha,va:DEF.va,jumbo:DEF.jumbo};
   var STORE='goodhome-loan-desk-v1';
 
   function load(){try{var s=JSON.parse(localStorage.getItem(STORE)||'null');if(s){
-    ['conv','fha','va','jumbo'].forEach(function(k){if(typeof s.rates[k]==='number')rates[k]=s.rates[k]});
-    if(s.asof)$('asof').value=s.asof; if(s.tax)$('tax').value=s.tax; if(s.ins)$('ins').value=s.ins;}}catch(e){}}
-  function save(){try{localStorage.setItem(STORE,JSON.stringify({rates:rates,asof:$('asof').value,tax:$('tax').value,ins:$('ins').value}))}catch(e){}}
+    if(s.tax)$('tax').value=s.tax; if(s.ins)$('ins').value=s.ins;}}catch(e){}}
+  function save(){try{localStorage.setItem(STORE,JSON.stringify({tax:$('tax').value,ins:$('ins').value}))}catch(e){}}
 
   var fm=function(n){return (isFinite(n)?n:0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})};
   var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0};
@@ -316,30 +276,8 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
     var line='On a '+fm(o.price)+' home with '+fm(o.down)+' down ('+r.dp.toFixed(1).replace(/\.0$/,'')+'%) on a '+NAMES[prog]+' loan, your estimated payment is about '+fm(r.total)+' a month including taxes and insurance, and you would need roughly '+fm(r.cash)+' to close. Those are estimates, so I can connect you with our lender to get exact numbers.';
     $('sayText').textContent=line;
 
-    var inc=num('income'), debts=num('debts'), d=$('dti');
-    if(inc>0){
-      var mo=inc/12, front=r.total/mo*100, back=(r.total+debts)/mo*100;
-      var cls=back<=43?'good':back<=50?'warn':'bad', lab=back<=43?'Comfortable':back<=50?'Possible with strong profile':'Likely too high';
-      var need=(r.total+debts)/0.45*12;
-      d.innerHTML='<div class="line"><span>Payment to income</span><b>'+front.toFixed(1)+'%</b></div>'+
-        '<div class="line"><span>Total debt to income</span><b>'+back.toFixed(1)+'%</b></div>'+
-        '<div class="line"><span>Result</span><span class="pill '+cls+'">'+lab+'</span></div>'+
-        '<div class="line"><span>Income needed at 45% DTI</span><b>'+fm(need)+'/yr</b></div>'+
-        '<p class="hint" style="margin:0">Typical guideline: 43% or lower is easy, up to about 50% needs strong credit and reserves. The lender makes the call.</p>';
-    }else{
-      d.innerHTML='<span class="hint">Enter income to see debt-to-income and the income needed for this payment.</span>';
-    }
-
-    var sc=[['Conventional 5% down','conv',0.05],['Conventional 20% down','conv',0.20],['FHA 3.5% down','fha',0.035],['VA 0% down','va',0]];
-    $('cmp').innerHTML=sc.map(function(s){
-      var dn=o.price*s[2];
-      var c=calc({prog:s[1],price:o.price,down:dn,rate:rateFor(s[1],30),term:30,tax:o.tax,ins:o.ins,hoa:o.hoa,closing:o.closing,pmi:null,vaUse:'first'});
-      var on=(s[1]===prog&&Math.abs(r.dp-s[2]*100)<0.01&&o.term===30);
-      return '<div class="cc'+(on?' on':'')+'"><div class="t">'+s[0]+'</div><div class="p">'+fm(c.total)+'</div><div class="s">Down '+fm(dn)+'<br>Cash to close '+fm(c.cash)+'</div></div>';
-    }).join('');
-
     $('chipRate').textContent=rates.conv.toFixed(2)+'%';
-    $('chipDate').textContent=$('asof').value.replace(/,?\s*\d{4}$/,'');
+    $('chipDate').textContent=ASOF;
   }
 
   function setRate(){ $('rate').value=rateFor(prog,parseInt($('term').value,10)).toFixed(3).replace(/0$/,''); }
@@ -358,13 +296,8 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
   $('downPct').addEventListener('input',function(){syncDownFromPct();render()});
   $('downAmt').addEventListener('input',function(){syncDownFromAmt();render()});
   $('term').addEventListener('change',function(){setRate();render()});
-  ['rate','closing','hoa','pmi','vaUse','income','debts'].forEach(function(id){$(id).addEventListener('input',render)});
+  ['rate','closing','hoa','pmi','vaUse'].forEach(function(id){$(id).addEventListener('input',render)});
   ['tax','ins'].forEach(function(id){$(id).addEventListener('input',function(){save();render()})});
-  ['conv','fha','va','jumbo'].forEach(function(k){
-    $('r-'+k).addEventListener('input',function(){var v=parseFloat($('r-'+k).value);if(isFinite(v)){rates[k]=v;save();setRate();render()}});
-  });
-  $('asof').addEventListener('input',function(){save();render()});
-  $('chip').addEventListener('click',function(){$('rates').scrollIntoView({behavior:'smooth',block:'start'})});
   $('copy').addEventListener('click',function(){
     var t=$('sayText').textContent, done=function(){$('copied').hidden=false;setTimeout(function(){$('copied').hidden=true},1800)};
     try{navigator.clipboard.writeText(t).then(done,function(){sel()})}catch(e){sel()}
@@ -372,7 +305,6 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 12px;font-weight:600;let
   });
 
   load();
-  ['conv','fha','va','jumbo'].forEach(function(k){$('r-'+k).value=rates[k]});
   syncDownFromPct(); setProg('conv',true);
 })();
 </script>
